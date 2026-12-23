@@ -3,7 +3,7 @@ from store import Store
 from parser import parse
 from handler import handle 
 
-store = Store()
+store = Store("data.log")
 
 #async lets function pause while it waits 
 async def handle_client(reader, writer):
