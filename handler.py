@@ -2,6 +2,8 @@ def handle(store, command, args):
     if command == "PING":
         return "PONG"
     if command == "SET":
+        if len(args) < 2:
+            return "ERROR wrong number of arguments"
         store.set(args[0], args[1])
         return "OK"
     if command == "GET":

@@ -15,7 +15,10 @@ async def handle_client(reader, writer):
         parsed = parse(data.decode())
         if parsed is None:
             continue
-        reply = handle(store, parsed[0], parsed[1])
+        try:
+            reply = handle(store, parsed[0], parsed[1])
+        except Exception:
+            reply = "Error bad command"
         writer.write((str(reply) + "\n").encode())
         await writer.drain()
     writer.close()
