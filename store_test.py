@@ -1,4 +1,5 @@
 from store import Store
+import time
 
 def test_set_and_get():
     store = Store()
@@ -14,3 +15,10 @@ def test_delete():
 def test_get_missing():
     store = Store()
     assert store.get("nope") is None
+
+def test_expire():
+    store = Store()
+    store.set("code", "1234")
+    store.expire("code", 0.1)
+    time.sleep(0.2)
+    assert store.get("code") == None
