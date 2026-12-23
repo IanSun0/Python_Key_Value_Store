@@ -30,7 +30,7 @@ async def cleanup_loop():
 #main opens server on port 6380 then runs handle client for ever client
 async def main():
     asyncio.create_task(cleanup_loop())
-    server = await asyncio.start_server(handle_client, "127.0.01", 6380)
+    server = await asyncio.start_server(handle_client, "0.0.0.0", 6380)
     async with server:
         await server.serve_forever()
 
