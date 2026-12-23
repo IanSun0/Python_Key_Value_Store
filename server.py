@@ -20,8 +20,16 @@ async def handle_client(reader, writer):
         await writer.drain()
     writer.close()
 
+    #infinte cleanup loop 
+
+async def cleanup_loop():
+    while True:
+        await asyncio.sleep(1)
+        store.cleanup()
+
 #main opens server on port 6380 then runs handle client for ever client
 async def main():
+    asyncio.create_task(cleanup_loop())
     server = await asyncio.start_server(handle_client, "127.0.01", 6380)
     async with server:
         await server.serve_forever()

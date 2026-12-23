@@ -33,4 +33,12 @@ class Store:
         if key not in self.expires:
             return -1 
         return int(self.expires[key] - time.time())
+
+    #removes expired keys
+
+    def cleanup(self):
+        now = time.time()
+        for key in list(self.expires):
+            if self.expires[key] <= now:
+                self.delete(key)
         

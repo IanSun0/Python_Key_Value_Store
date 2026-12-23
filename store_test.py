@@ -23,3 +23,11 @@ def test_expire():
     store.expire("code", 0.1)
     time.sleep(0.2)
     assert store.get("code") == None
+
+def test_cleanup():
+    store = Store()
+    store.set("code", "1234")
+    store.expire("code", 0.1)
+    time.sleep(0.2)
+    store.cleanup()
+    assert "code" not in store.data
