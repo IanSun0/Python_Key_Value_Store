@@ -24,4 +24,13 @@ class Store:
             return False
         self.expires[key] = time.time() + seconds
         return True
+
+    #time to live
+
+    def ttl(self, key):
+        if self.get(key) is None:
+            return -2 
+        if key not in self.expires:
+            return -1 
+        return int(self.expires[key] - time.time())
         
