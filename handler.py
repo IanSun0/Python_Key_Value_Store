@@ -8,4 +8,6 @@ def handle(store, command, args):
         return store.get(args[0])
     if command == "DELETE":
         return 1 if store.delete(args[0]) else 0
+    if command == "EXPIRE":
+        return 1 if store.expire(args[0], float(args[1])) else 0
     return "ERROR unknown command"
